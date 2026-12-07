@@ -1,0 +1,41 @@
+叶间阅读器（Yejian Reader）Android 版
+Copyright © 2026 Ye Jian Studio
+
+本项目依据 Apache License, Version 2.0 授权，协议全文见 LICENSE 文件。
+
+项目性质：本项目是纯本地电子书阅读工具，不内置、不提供、不托管、不分发任何
+图书内容，不提供书源，也不破解数字版权保护措施。使用者应确保所导入的文件
+来源合法。
+
+第三方组件
+----------
+
+本项目在源码和/或构建产物中使用了以下开源组件，其版权与许可归各自权利人所有：
+
+- React / React DOM — MIT License
+- Vite / @vitejs/plugin-react — MIT License
+- Capacitor（core / android / cli）— MIT License
+- pdf.js（pdfjs-dist）— Apache License 2.0
+  - 随附的 CMap 资源及标准字体分别遵循其自带许可：
+    app/public/pdfjs/cmaps/LICENSE
+    app/public/pdfjs/standard_fonts/LICENSE_FOXIT
+    app/public/pdfjs/standard_fonts/LICENSE_LIBERATION
+- DOMPurify — MPL-2.0 或 Apache-2.0
+- JSZip — MIT 或 GPL-3.0-or-later
+- marked — MIT License
+- mammoth — BSD-2-Clause License
+- lucide-react — ISC License
+- AndroidX / Core SplashScreen 等 Android 依赖 — 遵循各自 Apache-2.0 等许可
+
+示例内容
+--------
+
+应用首次打开时附带的示例书籍用于演示排版与交互。其中「山海之间」「长夜将尽」
+「万物有灵」「给时间的一封信」等为本项目原创演示文本；「The Great Gatsby」
+节选与唐诗选为已进入公有领域的作品节选。项目不分发任何受版权保护的完整出版物。
+
+商标
+----
+
+叶间阅读器为本项目名称。EPUB、PDF、Kindle、AZW、夸克网盘、百度网盘、坚果云
+等名称与标识归各自权利人所有。本项目与上述权利人无隶属、赞助或授权关系。

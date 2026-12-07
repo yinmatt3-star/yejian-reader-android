@@ -1,0 +1,39 @@
+# ---- Node / 前端构建产物 ----
+node_modules/
+.vite/
+dist/
+dist-mobile/
+
+# ---- Android 构建产物与本机配置 ----
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/local.properties
+app/android/capacitor-cordova-android-plugins/
+app/android/app/src/main/assets/
+app/android/app/src/main/res/xml/config.xml
+
+# ---- 签名材料与私密信息：任何时候都不要提交 ----
+*.keystore
+*.jks
+keystore.properties
+signing.properties
+*.pem
+*.p12
+google-services.json
+.env
+.env.*
+!.env.mobile
+*secret*
+*api-key*
+*apikey*
+
+# ---- IDE / 系统文件 ----
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# ---- 保留发布用的 APK ----
+!releases/*.apk
