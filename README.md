@@ -3,7 +3,7 @@
 一款安静的**本地电子书阅读器**。书、进度、笔记和阅读统计都留在这台手机上：不用注册，没有广告，也不会把你的书上传到任何地方。
 
 > 功能介绍页（可直接在浏览器打开）：[docs/index.html](docs/index.html)
-> 发布安装包：[releases/叶间阅读器-1.0.0-android.apk](releases/叶间阅读器-1.0.0-android.apk)
+> 发布安装包：[releases/yejian-reader-1.0.0-android.apk](releases/yejian-reader-1.0.0-android.apk)
 
 ---
 
