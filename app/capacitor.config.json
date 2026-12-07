@@ -1,0 +1,13 @@
+{
+  "appId": "com.yejian.reader",
+  "appName": "叶间阅读器",
+  "webDir": "dist-mobile",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

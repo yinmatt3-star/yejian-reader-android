@@ -1,0 +1,1554 @@
+/* ============================================================
+   叶间 · Android 移动端样式
+   仅当 <html class="is-mobile"> 时生效（vite --mode mobile 构建）
+   不会影响桌面端 / Electron 版本
+   ============================================================ */
+
+html.is-mobile,
+html.is-mobile body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.is-mobile body,
+html.is-mobile * {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 安全区变量：
+   - APK 内由 MainActivity 通过 JavaScript 桥写入 --safe-*（单位 px，旋转 / 手势条切换会更新）；
+   - 桥不可用时退回 env(safe-area-inset-*)，桌面构建永远走 0。 */
+html.is-mobile {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+html.is-mobile .app {
+  height: 100%;
+  height: 100dvh;
+}
+
+/* Electron 的无边框标题栏在手机上不需要 */
+html.is-mobile .titlebar {
+  display: none !important;
+}
+
+/* 底部标签栏占位 + 顶部状态栏留白（顶部那一条露出的是 .app 的纸张背景，不再是系统灰条） */
+html.is-mobile .app-body {
+  padding-top: var(--safe-top);
+  padding-bottom: calc(60px + var(--safe-bottom));
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+html.is-mobile .app--reader .app-body {
+  padding: 0;
+}
+
+/* ---------------- 侧栏 → 图标式底部标签栏 ---------------- */
+html.is-mobile .sidebar {
+  position: fixed !important;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  flex: none;
+  flex-direction: row;
+  align-items: stretch;
+  width: auto;
+  height: auto;
+  padding: 7px 14px calc(7px + var(--safe-bottom));
+  border-top: 1px solid rgba(74, 65, 51, 0.09);
+  border-right: none;
+  background: rgba(252, 250, 245, 0.96);
+  box-shadow: 0 -6px 24px rgba(62, 51, 37, 0.05);
+  backdrop-filter: blur(22px) saturate(1.1);
+}
+
+html.is-mobile .sidebar-brand,
+html.is-mobile .sidebar-section-label,
+html.is-mobile .sidebar-collections,
+html.is-mobile .preference-card,
+html.is-mobile .import-button,
+html.is-mobile .sidebar-spacer {
+  display: none !important;
+}
+
+html.is-mobile .sidebar-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  gap: 4px;
+  overflow: visible;
+}
+
+html.is-mobile .nav-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  width: auto;
+  height: 46px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+  color: #8c8171;
+  text-align: center;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+html.is-mobile .nav-row.is-active {
+  background: transparent;
+  box-shadow: none;
+  color: #76522f;
+}
+
+html.is-mobile .nav-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 32px;
+  border-radius: 16px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+html.is-mobile .nav-row.is-active .nav-icon {
+  background: rgba(160, 121, 78, 0.14);
+}
+
+html.is-mobile .nav-row:active .nav-icon {
+  transform: scale(0.92);
+}
+
+html.is-mobile .nav-row svg {
+  width: 22px;
+  height: 22px;
+}
+
+html.is-mobile .nav-row.is-active svg {
+  color: #7b5834;
+}
+
+html.is-mobile .nav-badge {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  min-width: 17px;
+  height: 17px;
+  margin-left: 9px;
+  padding: 0 4px;
+  border: 1.5px solid rgba(252, 250, 245, 0.96);
+  border-radius: 9px;
+  background: #a06f42;
+  color: #fff9f0;
+  font-size: 8.5px;
+  font-weight: 650;
+  line-height: 14px;
+  text-align: center;
+  transform: none;
+}
+
+/* ---------------- 书架 ---------------- */
+html.is-mobile .library-view {
+  padding: 16px 16px 28px;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.is-mobile .library-header {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+html.is-mobile .library-view:not(.bookmarks-view):not(.stats-view):not(.settings-view) .library-heading {
+  padding-right: 150px;
+}
+
+html.is-mobile .library-heading h1 {
+  font-size: 27px;
+  letter-spacing: -0.03em;
+}
+
+html.is-mobile .library-actions {
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding-bottom: 0;
+}
+
+html.is-mobile .search-field {
+  flex: 1 1 100%;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+html.is-mobile .search-shortcut {
+  display: none !important;
+}
+
+/* 导入移入书库页：放在标题右侧，避免再占用底部栏 */
+html.is-mobile .import-action {
+  position: absolute;
+  top: 0;
+  right: 84px;
+  display: flex;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.36);
+  box-shadow: none;
+  color: #76522f;
+  font-size: 11px;
+}
+
+/* 网格 / 列表切换挪到标题右侧，节省一整行 */
+html.is-mobile .library-actions .view-segmented {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 34px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+html.is-mobile .library-actions .view-segmented button {
+  width: 34px;
+  height: 26px;
+}
+
+html.is-mobile .library-meta-line {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 9.5px;
+}
+
+html.is-mobile .library-meta-line .meta-sep,
+html.is-mobile .library-meta-line > span:last-child {
+  display: none;
+}
+
+html.is-mobile .shelf-title-row {
+  display: none;
+}
+
+html.is-mobile .library-footer {
+  display: none;
+}
+
+html.is-mobile .filter-chips {
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+html.is-mobile .filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* 继续阅读横幅：改成「封面 + 文字」+ 整行按钮 */
+html.is-mobile .continue-hero {
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 0;
+  margin: 14px 0 18px;
+  padding: 13px 14px;
+  border-radius: 18px;
+}
+
+html.is-mobile .hero-cover-wrap {
+  flex: 0 0 60px;
+  width: 60px;
+  height: 88px;
+  transform: rotate(-1.5deg);
+}
+
+html.is-mobile .hero-content {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+}
+
+html.is-mobile .hero-content h2 {
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+html.is-mobile .hero-eyebrow {
+  gap: 5px;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+html.is-mobile .hero-author {
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+html.is-mobile .hero-desc,
+html.is-mobile .hero-remaining,
+html.is-mobile .hero-glyph {
+  display: none;
+}
+
+html.is-mobile .hero-progress {
+  margin-top: 9px;
+  gap: 7px;
+}
+
+html.is-mobile .hero-action {
+  flex: 1 0 100%;
+  justify-content: space-between;
+  margin-left: 0;
+  padding: 8px 10px 8px 14px;
+  border-radius: 13px;
+}
+
+html.is-mobile .hero-action > span:first-child {
+  font-size: 12px;
+}
+
+html.is-mobile .hero-action small {
+  font-size: 9px;
+}
+
+/* 筛选条：筛选与排序压成一行 */
+html.is-mobile .shelf-toolbar {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 16px;
+}
+
+html.is-mobile .filter-chips {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+html.is-mobile .filter-chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+html.is-mobile .shelf-tools {
+  flex: none;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+html.is-mobile .shelf-count {
+  display: none;
+}
+
+html.is-mobile .sort-select {
+  height: 33px;
+  padding: 0 7px;
+  border-radius: 9px;
+}
+
+html.is-mobile .sort-trigger span {
+  max-width: 74px;
+  font-size: 10px;
+}
+
+html.is-mobile .sort-menu {
+  min-width: 124px;
+  background: rgba(255, 252, 247, 0.99);
+}
+
+html.is-mobile .book-grid {
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 18px 12px;
+}
+
+html.is-mobile .book-card {
+  max-width: none;
+}
+
+html.is-mobile .book-card-info h3 {
+  font-size: 11.5px;
+}
+
+html.is-mobile .book-card-info > p {
+  font-size: 9.5px;
+}
+
+/* 卡片悬浮操作在触摸下一直显示更顺手 */
+html.is-mobile .card-more {
+  opacity: 1;
+}
+
+/* ---------------- 书签 / 笔记 / 划线 ---------------- */
+html.is-mobile .bookmarks-view,
+html.is-mobile .stats-view,
+html.is-mobile .settings-view {
+  padding-top: 18px;
+}
+
+html.is-mobile .bookmarks-header {
+  gap: 0;
+}
+
+html.is-mobile .saved-tabs {
+  display: flex;
+  width: 100%;
+  gap: 2px;
+  margin-top: 16px;
+  padding: 4px;
+  border-radius: 13px;
+}
+
+html.is-mobile .saved-tab {
+  flex: 1;
+  justify-content: center;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 11.5px;
+}
+
+html.is-mobile .saved-tab svg {
+  width: 15px;
+  height: 15px;
+}
+
+html.is-mobile .saved-list {
+  gap: 12px;
+  margin-top: 14px;
+}
+
+html.is-mobile .saved-card {
+  gap: 12px;
+  padding: 13px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+html.is-mobile .saved-cover {
+  flex-basis: 42px;
+  width: 42px;
+  height: 59px;
+}
+
+html.is-mobile .saved-topline {
+  font-size: 9.5px;
+}
+
+html.is-mobile .saved-book {
+  max-width: 50%;
+  font-size: 11.5px;
+}
+
+html.is-mobile .saved-quote {
+  margin-top: 9px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  -webkit-line-clamp: 3;
+}
+
+html.is-mobile .saved-note {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+}
+
+html.is-mobile .saved-note p {
+  font-size: 12px;
+  -webkit-line-clamp: 4;
+}
+
+html.is-mobile .saved-footer {
+  margin-top: 10px;
+  font-size: 9px;
+}
+
+html.is-mobile .saved-open {
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+html.is-mobile .saved-delete {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+html.is-mobile .saved-empty {
+  margin-top: 26px;
+}
+
+/* ---------------- 阅读统计 ---------------- */
+html.is-mobile .stat-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+html.is-mobile .stat-card {
+  min-height: 92px;
+  padding: 13px 14px;
+  border-radius: 15px;
+}
+
+html.is-mobile .stat-icon {
+  width: 27px;
+  height: 27px;
+  margin-bottom: 9px;
+  border-radius: 8px;
+}
+
+html.is-mobile .stat-card strong {
+  font-size: clamp(15px, 4.6vw, 20px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+html.is-mobile .stats-range {
+  display: flex;
+  width: 100%;
+  margin-top: 16px;
+  padding: 4px;
+  border-radius: 13px;
+}
+
+html.is-mobile .stats-range button {
+  flex: 1;
+  width: auto;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+html.is-mobile .stats-chart {
+  margin-top: 10px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+}
+
+html.is-mobile .period-bar {
+  gap: 2px;
+}
+
+html.is-mobile .period-nav {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+html.is-mobile .period-label {
+  font-size: 12px;
+}
+
+html.is-mobile .period-total {
+  font-size: 12px;
+}
+
+html.is-mobile .chart-bars {
+  height: auto;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 0;
+}
+
+html.is-mobile .chart-track {
+  height: 96px;
+  max-width: 32px;
+}
+
+html.is-mobile .chart-value {
+  font-size: 8px;
+}
+
+html.is-mobile .chart-label strong {
+  font-size: 9px;
+}
+
+html.is-mobile .chart-label small {
+  font-size: 8px;
+}
+
+html.is-mobile .period-summary {
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+html.is-mobile .period-summary strong {
+  font-size: 14px;
+}
+
+html.is-mobile .period-summary small {
+  font-size: 9px;
+}
+
+html.is-mobile .month-calendar {
+  margin-top: 12px;
+}
+
+html.is-mobile .calendar-weekdays {
+  margin-bottom: 8px;
+  font-size: 9px;
+}
+
+html.is-mobile .calendar-grid {
+  gap: 5px;
+}
+
+html.is-mobile .calendar-day {
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+html.is-mobile .calendar-day i {
+  bottom: 5px;
+}
+
+html.is-mobile .calendar-detail {
+  margin-top: 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+}
+
+html.is-mobile .year-chips {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+html.is-mobile .year-chips button {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+html.is-mobile .year-bars {
+  gap: 3px;
+  height: 170px;
+  margin-top: 10px;
+}
+
+html.is-mobile .year-bar-track {
+  max-width: 100%;
+  height: 112px;
+  border-radius: 5px;
+}
+
+html.is-mobile .year-bar-value {
+  height: 15px;
+  font-size: 8px;
+}
+
+html.is-mobile .year-bar-label {
+  margin-top: 7px;
+  font-size: 8.5px;
+}
+
+html.is-mobile .stats-lower {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+html.is-mobile .reading-now-card,
+html.is-mobile .streak-card {
+  padding: 16px;
+  border-radius: 16px;
+}
+
+html.is-mobile .chart-head h2 {
+  font-size: 12.5px;
+}
+
+html.is-mobile .reading-now-row {
+  gap: 10px;
+  padding: 7px 6px;
+}
+
+html.is-mobile .reading-now-row img {
+  width: 28px;
+  height: 40px;
+}
+
+html.is-mobile .reading-now-info strong {
+  font-size: 11.5px;
+}
+
+html.is-mobile .reading-now-info small {
+  font-size: 8.5px;
+}
+
+html.is-mobile .reading-now-percent {
+  font-size: 10px;
+}
+
+html.is-mobile .streak-card strong {
+  font-size: 32px;
+}
+
+html.is-mobile .streak-dots {
+  margin-top: 12px;
+}
+
+html.is-mobile .chart-empty {
+  font-size: 10px;
+}
+
+/* ---------------- 设置页 ---------------- */
+html.is-mobile .settings-head h1 {
+  font-size: 27px;
+  letter-spacing: -0.03em;
+}
+
+html.is-mobile .settings-group {
+  margin-top: 18px;
+  border-radius: 16px;
+}
+
+html.is-mobile .settings-row {
+  padding: 13px 14px;
+}
+
+html.is-mobile .settings-row-label {
+  font-size: 13px;
+}
+
+html.is-mobile .settings-appearance {
+  margin-top: 20px;
+}
+
+html.is-mobile .settings-group-title {
+  padding: 0 4px 8px;
+  font-size: 11.5px;
+}
+
+html.is-mobile .settings-appearance-body {
+  padding: 14px;
+  border-radius: 18px;
+}
+
+html.is-mobile .settings-appearance-body .pref-preview {
+  margin: 0;
+}
+
+html.is-mobile .settings-appearance-body .pref-section {
+  padding: 16px 0 0;
+}
+
+html.is-mobile .settings-appearance-body .pref-align {
+  padding-bottom: 0;
+}
+
+html.is-mobile .settings-appearance-body .align-toggle {
+  padding: 3px;
+}
+
+html.is-mobile .settings-appearance-body .align-toggle button {
+  height: 36px;
+  font-size: 11.5px;
+}
+
+html.is-mobile .settings-note {
+  margin-top: 18px;
+  font-size: 9.5px;
+}
+
+/* ---------------- 阅读器 ---------------- */
+html.is-mobile .reader-topbar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 52px;
+  padding: calc(var(--safe-top) + 7px) max(10px, var(--safe-left)) 7px max(10px, var(--safe-right));
+}
+
+html.is-mobile .reader-top-left,
+html.is-mobile .reader-top-actions {
+  gap: 5px;
+}
+
+html.is-mobile .reader-back-button {
+  padding: 0 8px 0 4px;
+}
+
+html.is-mobile .reader-back-button span {
+  display: none;
+}
+
+html.is-mobile .reader-heading {
+  text-align: center;
+  max-width: none;
+}
+
+html.is-mobile .reader-heading span {
+  display: none;
+}
+
+html.is-mobile .reader-heading strong {
+  display: block;
+  overflow: hidden;
+  font-size: 11.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+html.is-mobile .reader-round-button,
+html.is-mobile .reader-type-button {
+  width: 33px;
+  height: 33px;
+}
+
+html.is-mobile .reader-stage {
+  padding: 0;
+}
+
+html.is-mobile .reader-sheet,
+html.is-mobile .reader-sheet--wide {
+  width: 100%;
+  max-width: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html.is-mobile .page-area {
+  padding: 20px min(var(--r-margin), 24px) 0;
+}
+
+html.is-mobile .page-area--scroll {
+  padding: 0;
+}
+
+html.is-mobile .scroll-viewport {
+  /* 滚动模式：纸张左右留白按手机宽度收敛，别再叠加桌面版 66px 的 --r-margin，
+     否则一屏 360px 会被两侧吃掉一百多像素，正文只剩中间一条 */
+  padding: 18px min(var(--r-margin), 22px) 28px;
+  scrollbar-gutter: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.is-mobile .scroll-article {
+  max-width: 100%;
+  padding: 0;
+}
+
+html.is-mobile .chapter-marker h2 {
+  font-size: 24px;
+}
+
+/* 触摸端用左右滑动翻页，隐藏压在文字上的边缘按钮 */
+html.is-mobile .reader-edge {
+  display: none;
+}
+
+html.is-mobile .sheet-footer {
+  flex: 0 0 34px;
+  height: 34px;
+  gap: 10px;
+  padding: 0 14px;
+  font-size: 8.5px;
+}
+
+html.is-mobile .sheet-progress {
+  flex: 1;
+}
+
+/* 固定版式（PDF / 漫画） */
+html.is-mobile .fixed-reader {
+  padding: 6px 8px calc(64px + var(--safe-bottom));
+}
+
+html.is-mobile .fixed-footer {
+  width: calc(100% - 16px);
+  bottom: calc(8px + var(--safe-bottom));
+  gap: 8px;
+  padding: 6px 10px;
+}
+
+html.is-mobile .fixed-percent,
+html.is-mobile .fixed-format {
+  display: none;
+}
+
+/* 阅读设置 / 目录：从底部升起的面板 */
+html.is-mobile .reader-side-panel {
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: auto;
+  /* 用 dvh 而不是百分比：避免父级 flex 高度解析异常时面板塌陷/无法滚动；
+     再扣掉状态栏安全区，横屏矮屏时面板顶部也不会被顶出屏幕 */
+  max-height: min(86dvh, calc(100dvh - var(--safe-top) - 8px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: var(--safe-bottom);
+  border-radius: 20px 20px 0 0;
+  animation: sheet-up 0.26s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+}
+
+/* 面板滚动区：明确可滚动 + 触摸惯性 + 不把滚动传给阅读页 */
+html.is-mobile .side-panel-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding-bottom: calc(20px + var(--safe-bottom));
+  scrollbar-width: none;
+}
+
+html.is-mobile .side-panel-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+html.is-mobile .side-panel-head {
+  padding-top: 14px;
+}
+
+html.is-mobile .side-panel-head::before {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--r-line);
+  content: '';
+  transform: translateX(-50%);
+}
+
+html.is-mobile .reader-setting-group {
+  padding-bottom: 14px;
+}
+
+html.is-mobile .reader-font-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 搜索面板 */
+html.is-mobile .search-overlay {
+  align-items: flex-end;
+  padding: calc(var(--safe-top) + 10px) 8px calc(8px + var(--safe-bottom));
+}
+
+html.is-mobile .search-panel {
+  width: 100%;
+  max-height: 82%;
+  border-radius: 18px;
+}
+
+/* ---------------- 划线 / 笔记 ---------------- */
+html.is-mobile .selection-toolbar {
+  padding: 5px;
+  border-radius: 13px;
+}
+
+html.is-mobile .selection-toolbar-action {
+  height: 38px;
+  padding: 0 14px;
+  gap: 6px;
+  font-size: 12px;
+}
+
+html.is-mobile .selection-toolbar-action svg {
+  width: 17px;
+  height: 17px;
+}
+
+html.is-mobile .selection-toolbar-divider {
+  height: 20px;
+}
+
+html.is-mobile .selection-toolbar {
+  padding: 4px;
+  border-radius: 13px;
+}
+
+html.is-mobile .selection-toolbar-action {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+
+html.is-mobile .selection-toolbar-action svg {
+  width: 19px;
+  height: 19px;
+}
+
+html.is-mobile .selection-toolbar-divider {
+  height: 22px;
+}
+
+html.is-mobile .annotation-overlay {
+  align-items: flex-end;
+  padding: 0 0 var(--keyboard-inset, 0px);
+}
+
+html.is-mobile .annotation-dialog {
+  width: 100%;
+  max-width: min(720px, 100%);
+  max-height: calc(100dvh - var(--safe-top) - var(--keyboard-inset, 0px) - 12px);
+  margin: 0 auto;
+  padding-bottom: max(0px, calc(var(--safe-bottom) - var(--keyboard-inset, 0px)));
+  border-radius: 20px 20px 0 0;
+  animation: sheet-up 0.26s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+}
+
+html.is-mobile .annotation-head {
+  position: relative;
+  padding: 24px 18px 10px;
+}
+
+html.is-mobile .annotation-head::before {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--r-line);
+  content: '';
+  transform: translateX(-50%);
+}
+
+html.is-mobile .annotation-head h2 {
+  font-size: 18px;
+}
+
+html.is-mobile .annotation-save-icon {
+  width: 38px;
+  height: 38px;
+}
+
+html.is-mobile .annotation-excerpt {
+  max-height: 120px;
+  font-size: 13px;
+}
+
+html.is-mobile .annotation-textarea {
+  min-height: 120px;
+  margin: 10px 16px;
+  font-size: 15px;
+}
+
+html.is-mobile .annotation-footer {
+  padding: 0 16px 10px;
+}
+
+html.is-mobile .annotation-delete {
+  width: 38px;
+  height: 38px;
+}
+
+/* 笔记列表：触摸端操作按钮常显，横排放在右上角 */
+html.is-mobile .toc-note-actions {
+  top: 5px;
+  right: 4px;
+  flex-direction: row;
+  gap: 0;
+  opacity: 1;
+}
+
+html.is-mobile .toc-note-edit,
+html.is-mobile .toc-note-delete {
+  width: 30px;
+  height: 30px;
+}
+
+html.is-mobile .toc-note-main {
+  padding: 12px 72px 12px 10px;
+}
+
+html.is-mobile .toc-note-excerpt {
+  font-size: 11px;
+}
+
+html.is-mobile .toc-note-body {
+  font-size: 12px;
+}
+
+html.is-mobile .toc-note-add {
+  height: 40px;
+  font-size: 11px;
+}
+
+/* ---------------- 弹窗 / 提示 ---------------- */
+html.is-mobile .modal-backdrop {
+  padding: calc(var(--safe-top) + 10px) 10px calc(var(--safe-bottom) + 10px);
+}
+
+html.is-mobile .preferences-modal {
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 18px;
+}
+
+/* 阅读外观：手机端做成从底部升起的抽屉，内部内容区独立滚动 */
+html.is-mobile .modal-backdrop--sheet {
+  align-items: flex-end;
+  padding: 0;
+}
+
+html.is-mobile .modal-backdrop--sheet .preferences-modal {
+  width: 100%;
+  max-width: min(720px, 100%);
+  max-height: calc(100dvh - var(--safe-top) - 10px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: none;
+  border-radius: 20px 20px 0 0;
+  animation: sheet-up 0.26s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+}
+
+html.is-mobile .modal-backdrop--sheet .modal-head {
+  position: relative;
+  flex: none;
+  gap: 12px;
+  padding: 24px 18px 12px;
+}
+
+html.is-mobile .modal-backdrop--sheet .modal-head::before {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(74, 63, 45, 0.16);
+  content: '';
+  transform: translateX(-50%);
+}
+
+html.is-mobile .modal-backdrop--sheet .modal-head h2 {
+  font-size: 20px;
+}
+
+html.is-mobile .modal-backdrop--sheet .modal-head p {
+  font-size: 11px;
+}
+
+html.is-mobile .modal-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+html.is-mobile .modal-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+html.is-mobile .pref-preview {
+  margin: 0 16px;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+html.is-mobile .pref-preview-sheet {
+  padding: 14px 16px;
+}
+
+html.is-mobile .pref-preview-title {
+  font-size: 19px;
+}
+
+html.is-mobile .pref-preview-sheet p {
+  font-size: 13px;
+}
+
+html.is-mobile .pref-section {
+  padding: 14px 16px 0;
+}
+
+html.is-mobile .theme-grid {
+  gap: 6px;
+}
+
+html.is-mobile .theme-choice {
+  min-width: 0;
+  padding: 6px 4px;
+}
+
+html.is-mobile .theme-choice-swatch {
+  height: 38px;
+  padding: 6px;
+  gap: 2px;
+}
+
+html.is-mobile .theme-choice-name {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 9.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+html.is-mobile .font-choice-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+html.is-mobile .font-choice {
+  min-width: 0;
+  padding: 9px 10px;
+}
+
+html.is-mobile .pref-sliders {
+  gap: 14px;
+}
+
+html.is-mobile .slider-row {
+  gap: 8px;
+}
+
+html.is-mobile .slider-row input[type="range"] {
+  height: 30px;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+html.is-mobile .slider-row input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(88, 76, 59, 0.16);
+}
+
+html.is-mobile .slider-row input[type="range"]::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border: 2px solid #f8f5ee;
+  border-radius: 50%;
+  background: #6e604d;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+html.is-mobile .stepper {
+  width: 32px;
+  height: 32px;
+}
+
+html.is-mobile .modal-footer {
+  flex: none;
+  margin-top: 12px;
+  padding: 12px 16px calc(12px + var(--safe-bottom));
+  gap: 10px;
+}
+
+html.is-mobile .modal-footer .primary-button {
+  min-height: 40px;
+}
+
+html.is-mobile .align-toggle button {
+  min-height: 32px;
+}
+
+html.is-mobile .confirm-dialog {
+  width: min(360px, 100%);
+}
+
+html.is-mobile .context-menu {
+  max-width: calc(100vw - 20px);
+}
+
+html.is-mobile .toast {
+  bottom: calc(66px + var(--safe-bottom));
+  max-width: calc(100vw - 28px);
+}
+
+html.is-mobile .drop-overlay {
+  display: none;
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0.4;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   触摸控件：加大命中区（手指比鼠标粗）
+   ============================================================ */
+html.is-mobile .reader-theme-swatch { height: 46px; }
+html.is-mobile .reader-font-pill { height: 40px; font-size: 13px; }
+html.is-mobile .size-stepper button { width: 34px; height: 34px; }
+html.is-mobile .size-stepper strong { font-size: 12px; }
+html.is-mobile .reader-segment button { height: 38px; font-size: 11px; }
+html.is-mobile .reset-settings { min-height: 42px; }
+html.is-mobile .icon-button { width: 36px; height: 36px; }
+
+/* 滑块：视觉仍是细轨道，但命中区加高到 30px、拇指 22px，才拖得动。
+   注意不要给滑块加 touch-action: pan-x —— 那会让「从滑块上开始的上下滑动」
+   无法带动面板滚动，用户会以为面板卡住划不动。 */
+html.is-mobile .font-size-range,
+html.is-mobile .reader-slider input[type="range"] {
+  width: 100%;
+  height: 30px;
+  margin: 4px 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+html.is-mobile .font-size-range::-webkit-slider-runnable-track,
+html.is-mobile .reader-slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--r-line);
+}
+
+html.is-mobile .font-size-range::-webkit-slider-thumb,
+html.is-mobile .reader-slider input[type="range"]::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border: 2px solid var(--r-sheet);
+  border-radius: 50%;
+  background: var(--r-accent);
+  box-shadow: 0 1px 6px color-mix(in srgb, var(--r-shadow) 55%, transparent);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ============================================================
+   屏幕适配：小屏 / 平板 / 横屏 / 安全区
+   ============================================================ */
+
+/* 防止系统「超大字体」把布局撑破 */
+html.is-mobile {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 状态栏 / 横屏刘海：左右安全区来自 --safe-*（竖屏时为 0，不影响） */
+html.is-mobile .reader-topbar {
+  padding-left: max(10px, var(--safe-left));
+  padding-right: max(10px, var(--safe-right));
+}
+
+/* ---------------- 小屏（360dp 以下） ---------------- */
+@media (max-width: 359px) {
+  html.is-mobile .library-view { padding: 12px 11px 22px; }
+  html.is-mobile .library-heading h1 { font-size: 20px; }
+  html.is-mobile .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 14px 9px;
+  }
+  html.is-mobile .hero-cover-wrap { flex-basis: 52px; width: 52px; height: 76px; }
+  html.is-mobile .hero-content h2 { font-size: 16px; }
+  html.is-mobile .shelf-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+  html.is-mobile .shelf-tools { justify-content: flex-end; }
+  html.is-mobile .nav-icon { width: 42px; height: 29px; }
+  html.is-mobile .nav-row svg { width: 20px; height: 20px; }
+  html.is-mobile .reader-topbar {
+    gap: 5px;
+    padding-left: max(7px, var(--safe-left));
+    padding-right: max(7px, var(--safe-right));
+  }
+  html.is-mobile .reader-round-button,
+  html.is-mobile .reader-type-button { width: 30px; height: 30px; }
+  html.is-mobile .reader-font-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.is-mobile .reader-theme-row { gap: 5px; }
+  html.is-mobile .side-panel-head h2 { font-size: 17px; }
+  html.is-mobile .chapter-marker h2 { font-size: 21px; }
+}
+
+/* ---------------- 平板 / 大屏（600dp 以上） ---------------- */
+@media (min-width: 600px) {
+  html.is-mobile .library-view {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 32px 40px;
+  }
+  html.is-mobile .library-heading h1 { font-size: 28px; }
+  html.is-mobile .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 26px 20px;
+  }
+  html.is-mobile .book-card-info h3 { font-size: 13px; }
+  html.is-mobile .book-card-info > p { font-size: 11px; }
+  html.is-mobile .continue-hero {
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 18px 20px;
+  }
+  html.is-mobile .hero-cover-wrap { flex: 0 0 72px; width: 72px; height: 104px; }
+  html.is-mobile .hero-content h2 { font-size: 22px; }
+  html.is-mobile .hero-action { flex: 0 0 auto; margin-left: auto; padding: 9px 14px; }
+
+  /* 底部导航居中限宽，避免平板上一字排开 */
+  html.is-mobile .sidebar {
+    left: 50%;
+    right: auto;
+    width: min(620px, calc(100% - 32px));
+    transform: translateX(-50%);
+    border-radius: 18px 18px 0 0;
+  }
+  html.is-mobile .nav-icon { width: 52px; height: 34px; }
+  html.is-mobile .nav-row svg { width: 23px; height: 23px; }
+
+  html.is-mobile .stat-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html.is-mobile .stats-lower {
+    grid-template-columns: minmax(0, 1.45fr) minmax(230px, 0.75fr);
+  }
+  html.is-mobile .saved-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html.is-mobile .stats-chart,
+  html.is-mobile .stat-card,
+  html.is-mobile .reading-now-card,
+  html.is-mobile .streak-card {
+    border-radius: 18px;
+  }
+
+  /* 设置面板在大屏改为右侧浮层，宽度收敛 */
+  html.is-mobile .reader-side-panel {
+    left: auto;
+    right: 28px;
+    bottom: 28px;
+    width: 430px;
+    max-height: min(78dvh, calc(100dvh - var(--safe-top) - 56px));
+    border-radius: 20px;
+    padding-bottom: 0;
+  }
+  html.is-mobile .reader-side-panel .side-panel-scroll { padding-bottom: 18px; }
+  html.is-mobile .reader-topbar {
+    padding-left: max(28px, var(--safe-left));
+    padding-right: max(28px, var(--safe-right));
+  }
+  html.is-mobile .page-area {
+    padding-left: min(var(--r-margin), 96px);
+    padding-right: min(var(--r-margin), 96px);
+  }
+  html.is-mobile .scroll-viewport { padding: 28px min(var(--r-margin), 56px) 40px; }
+
+  /* 笔记弹窗在大屏回到居中卡片 */
+  html.is-mobile .annotation-overlay {
+    align-items: center;
+    padding: calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 20px);
+  }
+  html.is-mobile .annotation-dialog {
+    max-width: 520px;
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 40px);
+    padding-bottom: 0;
+    border-radius: 20px;
+    animation: annotation-in 0.26s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+  }
+  html.is-mobile .annotation-head {
+    padding: 18px 20px 10px;
+  }
+  html.is-mobile .annotation-head::before {
+    display: none;
+  }
+  html.is-mobile .annotation-footer {
+    padding: 0 20px 13px;
+  }
+  html.is-mobile .annotation-textarea {
+    margin: 10px 20px;
+  }
+
+  /* 阅读外观在大屏回到居中弹窗 */
+  html.is-mobile .modal-backdrop--sheet {
+    align-items: center;
+    padding: calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 20px);
+  }
+  html.is-mobile .modal-backdrop--sheet .preferences-modal {
+    max-width: 680px;
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 40px);
+    border-radius: 22px;
+    animation: modal-rise 0.34s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+  }
+  html.is-mobile .modal-backdrop--sheet .modal-head {
+    padding: 22px 24px 14px;
+  }
+  html.is-mobile .modal-backdrop--sheet .modal-head::before {
+    display: none;
+  }
+  html.is-mobile .modal-backdrop--sheet .modal-head h2 { font-size: 23px; }
+  html.is-mobile .modal-backdrop--sheet .modal-head p { font-size: 12px; }
+  html.is-mobile .pref-preview { margin: 0 24px; padding: 14px; }
+  html.is-mobile .pref-preview-title { font-size: 22px; }
+  html.is-mobile .pref-preview-sheet p { font-size: 14px; }
+  html.is-mobile .pref-section { padding: 16px 24px 0; }
+  html.is-mobile .font-choice-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  html.is-mobile .modal-footer {
+    margin-top: 16px;
+    padding: 14px 24px calc(16px + var(--safe-bottom));
+  }
+}
+
+/* ---------------- 横屏（矮屏） ---------------- */
+@media (orientation: landscape) and (max-height: 520px) {
+  /* 阅读器自身已经全屏，不需要再给阅读页留底部导航占位 */
+  html.is-mobile .app:not(.app--reader) .app-body {
+    padding-bottom: calc(50px + var(--safe-bottom));
+  }
+  html.is-mobile .sidebar {
+    padding: 4px 10px calc(4px + var(--safe-bottom));
+  }
+  html.is-mobile .nav-row {
+    height: 40px;
+  }
+  html.is-mobile .nav-icon { width: 42px; height: 30px; }
+  html.is-mobile .nav-row svg { width: 19px; height: 19px; }
+  html.is-mobile .nav-badge { top: 2px; }
+  html.is-mobile .reader-topbar {
+    min-height: 40px;
+    padding-top: calc(var(--safe-top) + 3px);
+    padding-bottom: 3px;
+  }
+  html.is-mobile .reader-side-panel {
+    /* 横屏窄高时即便宽度超过 600px 也回到「底部整宽抽屉」，不要右侧浮层 */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: calc(100dvh - var(--safe-top) - 4px);
+    border-radius: 20px 20px 0 0;
+    padding-bottom: var(--safe-bottom);
+  }
+  html.is-mobile .reader-side-panel .side-panel-scroll {
+    padding-bottom: 16px;
+  }
+  html.is-mobile .modal-backdrop--sheet .preferences-modal {
+    max-height: calc(100dvh - var(--safe-top) - 4px);
+  }
+  html.is-mobile .page-area { padding-top: 6px; }
+  html.is-mobile .scroll-viewport { padding: 10px 28px 20px; }
+  html.is-mobile .sheet-footer { flex-basis: 26px; height: 26px; }
+  html.is-mobile .fixed-footer { bottom: calc(4px + var(--safe-bottom)); }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌色：覆盖 Capacitor 库默认的蓝色（#3F51B5），避免启动瞬间闪蓝 -->
+    <color name="colorPrimary">#3E5244</color>
+    <color name="colorPrimaryDark">#2A3830</color>
+    <color name="colorAccent">#A5653F</color>
+
+    <!-- 启动 / 窗口底色，与前端 body、boot 界面保持一致 -->
+    <color name="brand_bg">#E8E3D9</color>
+</resources>
